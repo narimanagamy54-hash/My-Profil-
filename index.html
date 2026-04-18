@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nariman Agamy | UI/UX & Front-End Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0F0F0E',
+                        gold: '#D4AF37'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: 0, transform: 'translateY(40px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* سلاسة في فتح واغلاق الأسئلة */
+        .faq-answer {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            opacity: 1;
+            padding-bottom: 2rem;
+        }
+
+        .active-filter {
+            background-color: #D4AF37 !important;
+            border-color: #D4AF37 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#FCFBF9] dark:bg-darkBg text-stone-800 dark:text-stone-200 antialiased selection:bg-[#D4AF37] selection:text-white transition-colors duration-500 overflow-x-hidden">
+
+    <div class="fixed inset-0 z-[-1] overflow-hidden">
+        <div
+            class="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-br from-[#D4AF37]/10 dark:from-[#D4AF37]/5 to-transparent blur-[120px]">
+        </div>
+        <div
+            class="absolute -bottom-[20%] -right-[10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-tl from-stone-300/30 dark:from-stone-800/20 to-transparent blur-[120px]">
+        </div>
+    </div>
+
+    <nav
+        class="fixed top-0 w-full bg-[#FCFBF9]/70 dark:bg-darkBg/70 backdrop-blur-xl z-50 border-b border-stone-200/50 dark:border-stone-800/50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#"
+                class="font-serif text-3xl font-bold tracking-tight text-stone-900 dark:text-white hover:text-[#D4AF37] transition-all">
+                Nariman Agami<span class="text-[#D4AF37]">.</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-10 text-sm font-medium text-stone-500 dark:text-stone-400">
+                <a href="#about" class="hover:text-[#D4AF37] transition-colors">About</a>
+                <a href="#services" class="hover:text-[#D4AF37] transition-colors">services</a>
+                <a href="#work" class="hover:text-[#D4AF37] transition-colors">Web Dev</a>
+                <a href="#process" class="hover:text-[#D4AF37] transition-colors">Process</a>
+                <a href="#faqs" class="hover:text-[#D4AF37] transition-colors">FAQs</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                  <a href="#contact"
+                    class="hidden md:flex items-center gap-2 text-sm font-semibold text-stone-900 dark:text-white hover:text-[#D4AF37] transition-colors">Let's
+                    Talk</a>
+                <button id="theme-toggle"
+                    class="p-2.5 rounded-xl bg-stone-100 dark:bg-stone-900 text-stone-500 dark:text-[#D4AF37] hover:scale-110 transition-all duration-300 border border-stone-200 dark:border-stone-800">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z">
+                        </path>
+                    </svg>
+                </button>
+              
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center pt-24 container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row items-center gap-16 lg:gap-8 w-full">
+            <div class="w-full lg:w-3/5 flex flex-col items-start relative z-10">
+                <div class="opacity-0 animate-fade-up" style="animation-delay: 100ms;">
+                    <span
+                        class="inline-block py-1.5 px-4 rounded-full bg-white/90 dark:bg-stone-900/90 text-stone-600 dark:text-stone-400 text-xs font-semibold tracking-widest uppercase mb-6 border border-stone-200 dark:border-stone-800 shadow-sm">
+                        UI/UX & Front-End Trainee @ ITI
+                    </span>
+                </div>
+                <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-bold text-stone-900 dark:text-white leading-[1.05] mb-6 tracking-tight opacity-0 animate-fade-up"
+                    style="animation-delay: 200ms;">
+                    Designing with <span
+                        class="text-[#D4AF37] font-serif italic font-semibold">empathy</span>.<br>Building with logic.
+                </h1>
+                <p class="text-lg text-stone-500 dark:text-stone-400 mb-10 leading-relaxed max-w-xl font-light opacity-0 animate-fade-up"
+                    style="animation-delay: 300ms;">
+                    Hi, I'm Nariman. Based in Cairo, I blend a deep analytical mindset with cutting-edge front-end
+                    technologies to architect premium digital experiences.
+                </p>
+                <div class="opacity-0 animate-fade-up" style="animation-delay: 400ms;">
+                    <a href="#work"
+                        class="px-8 py-4 bg-stone-900 dark:bg-[#D4AF37] text-white dark:text-stone-900 text-sm font-semibold rounded-full hover:scale-105 transition-all shadow-xl shadow-stone-900/20">View
+                        Projects</a>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-2/5 flex justify-center lg:justify-end opacity-0 animate-fade-up"
+                style="animation-delay: 500ms;">
+                <div class="relative w-[300px] md:w-[380px] aspect-[3/4]">
+                    <div
+                        class="absolute inset-0 bg-[#D4AF37]/30 rounded-t-full rounded-b-3xl -rotate-3 transition-transform duration-700">
+                    </div>
+                    <div
+                        class="relative w-full h-full rounded-t-full rounded-b-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-stone-800">
+                        <img src="images/profil image.jpg" alt="Nariman Agamy"
+                            class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div
+                        class="absolute -left-8 top-1/3 bg-white/90 dark:bg-stone-900/90 backdrop-blur px-6 py-3 rounded-2xl shadow-xl border border-stone-100 dark:border-stone-800 hidden md:block transition-all duration-500 group-hover:-translate-x-2 group-hover:-translate-y-2">
+                        <p class="text-xs font-bold text-stone-800 dark:text-stone-200">Vue.js & Tailwind</p>
+                        <p class="text-[10px] text-stone-500">Creative Dev</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="about" class="py-32">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <div class="opacity-0 animate-fade-up">
+                <h2 class="text-xs font-bold tracking-[0.3em] uppercase text-[#D4AF37] mb-4">My Background</h2>
+                <h3
+                    class="text-4xl md:text-5xl font-bold text-stone-900 mb-10 leading-tight font-serif italic dark:text-white">
+                    Philosophy taught me how to think.<br> Design taught me how to create.
+                </h3>
+                <div class="w-12 h-[2px] bg-[#D4AF37] mx-auto mb-10"></div>
+            </div>
+
+            <div class="space-y-8 max-w-3xl mx-auto">
+                <p class="text-stone-600 text-xl leading-relaxed font-light opacity-0 animate-fade-up"
+                    style="animation-delay: 200ms;">
+                    My academic journey in <span
+                        class="text-stone-900 font-medium italic font-serif dark:text-white">Philosophy</span> at Ain
+                    Shams University provided me with a unique analytical edge. I don’t just build interfaces; I dissect
+                    human behavior to uncover the <span class="text-[#D4AF37] font-medium">logical essence</span> behind
+                    every user need.
+                </p>
+
+
+
+                <p class="text-stone-600 text-lg leading-relaxed font-light opacity-0 animate-fade-up"
+                    style="animation-delay: 400ms;">
+                    Currently, as a trainee at the <span
+                        class="text-stone-900 font-semibold border-b border-[#D4AF37]/30 dark:text-white">Information
+                        Technology Institute (ITI)</span>, I am translating this deep analytical power into
+                    high-fidelity wireframes and robust, clean code using <span
+                        class="text-stone-900 font-medium dark:text-white">Vue.js and Tailwind CSS</span>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 relative overflow-hidden  transition-colors duration-500">
+        <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+            style="background-image: radial-gradient(#D4AF37 0.5px, transparent 0.5px); background-size: 30px 30px;">
+        </div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-xs font-bold tracking-[0.3em] uppercase text-[#D4AF37] mb-4">Solutions</h2>
+                <h3 class="text-4xl md:text-5xl font-bold text-stone-900 dark:text-white font-serif italic">What I Can
+                    Offer</h3>
+                <div class="w-16 h-[2px] bg-[#D4AF37] mt-6 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div
+                    class="group bg-white/70 dark:bg-stone-900/40 backdrop-blur-sm p-9 rounded-[2.5rem] border border-stone-100 dark:border-stone-800 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-[#D4AF37]/30 transition-all duration-500">
+                    <div
+                        class="mb-8 w-12 h-12 text-stone-400 group-hover:text-[#D4AF37] group-hover:drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] transition-all">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 0010 11V5a2 2 0 10-4 0v6c0 1.673-.325 3.27-.916 4.73l-1.028 2.571m11.397-1.2l.064.12A10.003 10.003 0 0114 11V5a2 2 0 10-4 0v6c0 1.673.325 3.27.916 4.73l1.028 2.571m1.302-6.39l3-3m0 0l3 3m-3-3v12">
+                            </path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-stone-900 dark:text-stone-100 mb-6 font-serif">UI/UX Strategy
+                    </h4>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mb-6 font-light leading-relaxed">I research and
+                        design intuitive user journeys that reduce friction and increase user satisfaction.</p>
+                    <ul
+                        class="space-y-3 text-xs text-stone-600 dark:text-stone-300 font-medium uppercase tracking-widest">
+                        <li>• User Research</li>
+                        <li>• High-Fi Wireframes</li>
+                        <li>• Figma Prototypes</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="group bg-white/70 dark:bg-stone-900/40 backdrop-blur-sm p-9 rounded-[2.5rem] border border-stone-100 dark:border-stone-800 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-[#D4AF37]/30 transition-all duration-500">
+                    <div
+                        class="mb-8 w-12 h-12 text-stone-400 group-hover:text-[#D4AF37] group-hover:drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] transition-all">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-stone-900 dark:text-stone-100 mb-6 font-serif">Web
+                        Development</h4>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mb-6 font-light leading-relaxed">I turn complex
+                        designs into clean, responsive, and interactive code using modern frameworks.</p>
+                    <ul
+                        class="space-y-3 text-xs text-stone-600 dark:text-stone-300 font-medium uppercase tracking-widest">
+                        <li>• Vue.js Apps</li>
+                        <li>• Tailwind Styling</li>
+                        <li>• Responsive Logic</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="group bg-white/70 dark:bg-stone-900/40 backdrop-blur-sm p-9 rounded-[2.5rem] border border-stone-100 dark:border-stone-800 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-[#D4AF37]/30 transition-all duration-500">
+                    <div
+                        class="mb-8 w-12 h-12 text-stone-400 group-hover:text-[#D4AF37] group-hover:drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] transition-all">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-stone-900 dark:text-stone-100 mb-6 font-serif">Brand Identity
+                    </h4>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mb-6 font-light leading-relaxed">I create
+                        unique visual languages, from logo marks to full branding, that reflect your core values.</p>
+                    <ul
+                        class="space-y-3 text-xs text-stone-600 dark:text-stone-300 font-medium uppercase tracking-widest">
+                        <li>• Logo Design</li>
+                        <li>• Vector Graphics</li>
+                        <li>• Color Systems</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="group bg-white/70 dark:bg-stone-900/40 backdrop-blur-sm p-9 rounded-[2.5rem] border border-stone-100 dark:border-stone-800 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-[#D4AF37]/30 transition-all duration-500">
+                    <div
+                        class="mb-8 w-12 h-12 text-stone-400 group-hover:text-[#D4AF37] group-hover:drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] transition-all">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-2xl font-semibold text-stone-900 dark:text-stone-100 mb-6 font-serif">Product QA
+                    </h4>
+                    <p class="text-stone-500 dark:text-stone-400 text-sm mb-6 font-light leading-relaxed">I ensure your
+                        product is bug-free, SEO-friendly, and optimized for maximum speed and performance.</p>
+                    <ul
+                        class="space-y-3 text-xs text-stone-600 dark:text-stone-300 font-medium uppercase tracking-widest">
+                        <li>• Web Performance</li>
+                        <li>• SEO Basics</li>
+                        <li>• Browser Testing</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <section id="work" class="py-24 relative overflow-hidden  transition-colors duration-500">
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+
+            <div class="flex flex-col items-center mb-12 text-center opacity-0 animate-fade-up">
+                <h2 class="text-xs font-bold tracking-[0.3em] uppercase text-[#D4AF37] mb-4">Portfolio</h2>
+                <h3 class="text-4xl md:text-5xl font-bold text-stone-900 dark:text-white font-serif italic">Selected
+                    Works</h3>
+                <div class="w-12 h-[2px] bg-[#D4AF37] mt-6"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-20 opacity-0 animate-fade-up"
+                style="animation-delay: 200ms;">
+                <button data-filter="all"
+                    class="filter-btn active-filter px-8 py-2.5 rounded-full border border-stone-200 dark:border-stone-800 text-sm font-medium transition-all hover:border-[#D4AF37] hover:text-[#D4AF37] dark:text-stone-300">
+                    All
+                </button>
+                <button data-filter="ecommerce"
+                    class="filter-btn px-8 py-2.5 rounded-full border border-stone-200 dark:border-stone-800 text-sm font-medium transition-all hover:border-[#D4AF37] hover:text-[#D4AF37] dark:text-stone-300">
+                    E-Commerce
+                </button>
+                <button data-filter="landing"
+                    class="filter-btn px-8 py-2.5 rounded-full border border-stone-200 dark:border-stone-800 text-sm font-medium transition-all hover:border-[#D4AF37] hover:text-[#D4AF37] dark:text-stone-300">
+                    Landing Page
+                </button>
+            </div>
+
+            <div id="projects-grid" class="space-y-32">
+
+                <div class="project-card flex flex-col lg:flex-row items-center gap-12 lg:gap-20 group"
+                    data-category="ecommerce">
+                    <div
+                        class="w-full lg:w-3/5 relative overflow-hidden rounded-[2.5rem] bg-[#F3EFEA] dark:bg-stone-900 aspect-[4/3] shadow-lg border-2 border-white dark:border-stone-800">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1200&q=80"
+                            alt="Coffee Mood"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out">
+                    </div>
+                    <div class="w-full lg:w-2/5">
+                        <p class="text-sm font-semibold mb-3 text-[#D4AF37] uppercase tracking-widest">01 / E-Commerce
+                        </p>
+                        <h3 class="text-4xl font-bold text-stone-900 dark:text-white mb-6 font-serif italic">Coffee
+                            Mood.</h3>
+                        <p class="text-stone-500 dark:text-stone-400 font-light leading-relaxed mb-8 text-lg">
+                            A multi-page responsive e-commerce experience featuring a bespoke "CM" lettermark logo.
+                            Built with logic to manage interactive user flows.
+                        </p>
+                        <a href="https://narimanagamy54-hash.github.io/coffee-mode/" target="_blank"
+                            class="inline-flex items-center gap-2 text-stone-900 dark:text-white font-semibold hover:text-[#D4AF37] transition-all">
+                            View Live Site
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20 group"
+                    data-category="landing">
+                    <div
+                        class="w-full lg:w-3/5 relative overflow-hidden rounded-[2.5rem] bg-[#0E1F19] aspect-[4/3] shadow-lg border-2 border-white dark:border-stone-800">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80"
+                            alt="Pizza Mood"
+                            class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-1000 ease-out">
+                    </div>
+                    <div class="w-full lg:w-2/5">
+                        <p class="text-sm font-semibold text-[#D4AF37] mb-3 tracking-widest uppercase">02 / Premium
+                            Landing</p>
+                        <h3 class="text-4xl font-bold text-stone-900 dark:text-white mb-6 font-serif italic">Pizza Mood.
+                        </h3>
+                        <p class="text-stone-500 dark:text-stone-400 font-light leading-relaxed mb-8 text-lg">
+                            Crafting a luxury aesthetic with high-end visual layering, utilizing a sophisticated dark
+                            palette for a premium culinary experience.
+                        </p>
+                        <a href="https://narimanagamy54-hash.github.io/Pizza-Mood-Landing-Page/" target="_blank"
+                            class="inline-flex items-center gap-2 text-stone-900 dark:text-white font-semibold hover:text-[#D4AF37] transition-all">
+                            View Live Site
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="project-card flex flex-col lg:flex-row items-center gap-12 lg:gap-20 group"
+                    data-category="ecommerce">
+                    <div
+                        class="w-full lg:w-3/5 relative overflow-hidden rounded-[2.5rem] bg-[#F3EFEA] dark:bg-stone-900 aspect-[4/3] shadow-lg border-2 border-white dark:border-stone-800">
+                        <img src="https://images.unsplash.com/photo-1583899518549-da7513e7e55b?w=1600&auto=format&fit=crop&q=80"
+                            alt="Zain Perfumes"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out">
+                    </div>
+                    <div class="w-full lg:w-2/5">
+                        <p class="text-sm font-semibold mb-3 text-[#D4AF37] uppercase tracking-widest">03 / Luxury
+                            Fragrance</p>
+                        <h3 class="text-4xl font-bold text-stone-900 dark:text-white mb-6 font-serif italic">Zain
+                            Perfumes.</h3>
+                        <p class="text-stone-500 dark:text-stone-400 font-light leading-relaxed mb-8 text-lg">
+                            A high-end digital boutique designed with a minimalist aesthetic to highlight product
+                            craftsmanship and refined visual hierarchy.
+                        </p>
+                        <a href="https://narimanagamy54-hash.github.io/perfumes-ZAIN/" target="_blank"
+                            class="inline-flex items-center gap-2 text-stone-900 dark:text-white font-semibold hover:text-[#D4AF37] transition-all">
+                            View Live Site
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="process" class="py-24 relative overflow-hidden  transition-colors duration-500">
+        <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+            style="background-image: radial-gradient(#D4AF37 0.5px, transparent 0.5px); background-size: 30px 30px;">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-24 opacity-0 animate-fade-up">
+                <h2 class="text-xs font-bold tracking-[0.3em] uppercase text-[#D4AF37] mb-4">My Method</h2>
+                <h3 class="text-4xl md:text-5xl font-bold text-stone-900 dark:text-white font-serif italic mb-4">How it
+                    works</h3>
+                <div class="w-12 h-[2px] bg-[#D4AF37] mx-auto"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-12 lg:gap-10">
+
+                <div class="relative group w-full md:w-[320px] lg:w-[360px] opacity-0 animate-fade-up"
+                    style="animation-delay: 100ms;">
+                    <div
+                        class="h-full bg-white dark:bg-stone-900 p-10 rounded-[2.5rem] shadow-xl border border-stone-100 dark:border-stone-800 transition-all duration-700 -rotate-3 
+                            group-hover:rotate-0 group-hover:-translate-y-4 group-hover:border-[#D4AF37]/50 group-hover:shadow-[0_20px_40px_rgba(212,175,55,0.15)]">
+
+                        <span
+                            class="block font-serif text-7xl text-stone-900 dark:text-white mb-10 opacity-10 dark:opacity-20 italic transition-colors group-hover:text-[#D4AF37] group-hover:opacity-100">01</span>
+                        <h4 class="text-2xl font-bold text-stone-900 dark:text-white mb-4 font-serif italic">Discovery &
+                            Logic</h4>
+                        <p class="text-stone-500 dark:text-stone-400 font-light leading-relaxed">
+                            Every project starts with a deep dive into your vision. I analyze requirements with a
+                            philosophical lens to ensure every feature has a logical purpose.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative group w-full md:w-[320px] lg:w-[360px] mt-0 lg:mt-16 opacity-0 animate-fade-up"
+                    style="animation-delay: 200ms;">
+                    <div
+                        class="h-full bg-white dark:bg-stone-900 p-10 rounded-[2.5rem] shadow-xl border border-stone-100 dark:border-stone-800 transition-all duration-700 rotate-3 
+                            group-hover:rotate-0 group-hover:-translate-y-4 group-hover:border-[#D4AF37]/50 group-hover:shadow-[0_20px_40px_rgba(212,175,55,0.15)]">
+
+                        <span
+                            class="block font-serif text-7xl text-stone-900 dark:text-white mb-10 opacity-10 dark:opacity-20 italic transition-colors group-hover:text-[#D4AF37] group-hover:opacity-100">02</span>
+                        <h4 class="text-2xl font-bold text-stone-900 dark:text-white mb-4 font-serif italic">Empathetic
+                            UI/UX</h4>
+                        <p class="text-stone-500 dark:text-stone-400 font-light leading-relaxed">
+                            I craft high-fidelity prototypes that don't just look "premium" but feel intuitive. I focus
+                            on visual hierarchy and empathy-driven user flows.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative group w-full md:w-[320px] lg:w-[360px] opacity-0 animate-fade-up"
+                    style="animation-delay: 300ms;">
+                    <div
+                        class="h-full bg-white dark:bg-stone-900 p-10 rounded-[2.5rem] shadow-xl border border-stone-100 dark:border-stone-800 transition-all duration-700 -rotate-2 
+                            group-hover:rotate-0 group-hover:-translate-y-4 group-hover:border-[#D4AF37]/50 group-hover:shadow-[0_20px_40px_rgba(212,175,55,0.15)]">
+
+                        <span
+                            class="block font-serif text-7xl text-stone-900 dark:text-white mb-10 opacity-10 dark:opacity-20 italic transition-colors group-hover:text-[#D4AF37] group-hover:opacity-100">03</span>
+                        <h4 class="text-2xl font-bold text-stone-900 dark:text-white mb-4 font-serif italic">Logical
+                            Build</h4>
+                        <p class="text-stone-500 dark:text-stone-400 font-light leading-relaxed">
+                            Using Vue.js and Tailwind CSS, I translate the design into clean, scalable code. I ensure
+                            performance and responsiveness are baked into the core.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative overflow-hidden transition-colors duration-500">
+        <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+            style="background-image: radial-gradient(#D4AF37 0.5px, transparent 0.5px); background-size: 30px 30px;">
+        </div>
+
+        <div class="container mx-auto px-6 relative">
+
+            <div class="hidden lg:block absolute left-0 top-0 w-full h-full pointer-events-none">
+                <div class="absolute left-[8%] top-[15%] animate-float-slow opacity-0 animate-fade-up"
+                    style="animation-delay: 200ms;">
+                    <div
+                        class="flex items-center gap-3 bg-white dark:bg-stone-900 px-4 py-1.5 rounded-full shadow-lg border border-stone-100 dark:border-stone-800 -rotate-3 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider dark:text-stone-300">Design
+                            systems</span>
+                    </div>
+                </div>
+                <div class="absolute left-[12%] bottom-[25%] animate-float-slow opacity-0 animate-fade-up"
+                    style="animation-delay: 600ms; animation-duration: 5s;">
+                    <div
+                        class="flex items-center gap-3 bg-white dark:bg-stone-900 px-4 py-1.5 rounded-full shadow-lg border border-stone-100 dark:border-stone-800 rotate-6 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider dark:text-stone-300">Research</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden lg:block absolute right-0 top-0 w-full h-full pointer-events-none">
+                <div class="absolute right-[8%] top-[20%] animate-float-slow opacity-0 animate-fade-up"
+                    style="animation-delay: 400ms; animation-duration: 7s;">
+                    <div
+                        class="flex items-center gap-3 bg-white dark:bg-stone-900 px-4 py-1.5 rounded-full shadow-lg border border-stone-100 dark:border-stone-800 rotate-3 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                        <span
+                            class="text-[10px] font-bold uppercase tracking-wider dark:text-stone-300">Animation</span>
+                    </div>
+                </div>
+                <div class="absolute right-[12%] bottom-[30%] animate-float-slow opacity-0 animate-fade-up"
+                    style="animation-delay: 800ms; animation-duration: 6s;">
+                    <div
+                        class="flex items-center gap-3 bg-white dark:bg-stone-900 px-4 py-1.5 rounded-full shadow-lg border border-stone-100 dark:border-stone-800 -rotate-6 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+                        <span
+                            class="text-[10px] font-bold uppercase tracking-wider dark:text-stone-300">Prototyping</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto text-center opacity-0 animate-fade-up" style="animation-delay: 300ms;">
+                <p
+                    class="text-2xl md:text-3xl lg:text-4xl font-serif italic font-medium leading-[1.6] text-stone-900 dark:text-[#FCFBF9]">
+                    If you’re looking for <span class="text-[#D4AF37]">clear</span>, usable, and accessible designs that
+                    are <span class="text-[#D4AF37]">user-centered</span>, solve real problems, and drive <span
+                        class="text-[#D4AF37]">meaningful results</span>.
+                </p>
+
+
+            </div>
+        </div>
+    </section>
+
+    <section id="faqs" class="py-24 relative overflow-hidden transition-colors duration-500">
+        <div class="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+            style="background-image: radial-gradient(#D4AF37 0.5px, transparent 0.5px); background-size: 24px 24px;">
+        </div>
+
+        <div class="container mx-auto px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-20 opacity-0 animate-fade-up">
+                <h2 class="text-xs font-bold tracking-[0.3em] uppercase text-[#D4AF37] mb-4">Questions</h2>
+                <h3 class="text-4xl md:text-5xl font-bold text-stone-900 dark:text-white font-serif italic">FAQs</h3>
+                <div class="w-12 h-[2px] bg-[#D4AF37] mt-6 mx-auto"></div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="faq-item border-b border-stone-200/60 dark:border-stone-800/60">
+                    <button
+                        class="faq-btn w-full py-7 flex justify-between items-center text-left group transition-all">
+                        <span
+                            class="text-lg md:text-xl font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#D4AF37] transition-all duration-300">
+                            1. What is your design process?
+                        </span>
+                        <svg class="w-5 h-5 text-stone-400 group-hover:text-[#D4AF37] transform transition-transform duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 6v12M6 12h12"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-stone-500 dark:text-stone-400 leading-relaxed max-w-2xl font-light">
+                            My process begins with deep research and empathy mapping, followed by strategic wireframing.
+                            I then bring concepts to life through high-fidelity UI design in Figma and clean, logical
+                            code using Vue.js and Tailwind CSS.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-stone-200/60 dark:border-stone-800/60">
+                    <button
+                        class="faq-btn w-full py-7 flex justify-between items-center text-left group transition-all">
+                        <span
+                            class="text-lg md:text-xl font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#D4AF37] transition-all duration-300">
+                            2. How do you balance user needs with business goals?
+                        </span>
+                        <svg class="w-5 h-5 text-stone-400 group-hover:text-[#D4AF37] transform transition-transform duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 6v12M6 12h12"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-stone-500 dark:text-stone-400 leading-relaxed max-w-2xl font-light">
+                            Leveraging my Philosophy background, I analyze the logical core of business requirements and
+                            synthesize them with user pain points to create solutions that are both profitable and
+                            delightful.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-stone-200/60 dark:border-stone-800/60">
+                    <button
+                        class="faq-btn w-full py-7 flex justify-between items-center text-left group transition-all">
+                        <span
+                            class="text-lg md:text-xl font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#D4AF37] transition-all duration-300">
+                            3. How do you collaborate with engineering teams?
+                        </span>
+                        <svg class="w-5 h-5 text-stone-400 group-hover:text-[#D4AF37] transform transition-transform duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 6v12M6 12h12"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-stone-500 dark:text-stone-400 leading-relaxed max-w-2xl font-light">
+                            As a UI/UX Developer, I speak both languages. I provide developers with pixel-perfect
+                            designs, design systems, and ready-to-use CSS/Vue components to ensure a flawless
+                            implementation.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-stone-200/60 dark:border-stone-800/60">
+                    <button
+                        class="faq-btn w-full py-7 flex justify-between items-center text-left group transition-all">
+                        <span
+                            class="text-lg md:text-xl font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#D4AF37] transition-all duration-300">
+                            4. Why do you prefer Tailwind CSS for your projects?
+                        </span>
+                        <svg class="w-5 h-5 text-stone-400 group-hover:text-[#D4AF37] transform transition-transform duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 6v12M6 12h12"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-stone-500 dark:text-stone-400 leading-relaxed max-w-2xl font-light">
+                            Tailwind CSS allows me to build custom, premium interfaces rapidly without leaving my HTML.
+                            Its utility-first approach ensures minimal CSS bundle sizes and perfect responsiveness,
+                            which is essential for modern UX.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-stone-200/60 dark:border-stone-800/60">
+                    <button
+                        class="faq-btn w-full py-7 flex justify-between items-center text-left group transition-all">
+                        <span
+                            class="text-lg md:text-xl font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#D4AF37] transition-all duration-300">
+                            5. How do you ensure high performance in Vue.js applications?
+                        </span>
+                        <svg class="w-5 h-5 text-stone-400 group-hover:text-[#D4AF37] transform transition-transform duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 6v12M6 12h12"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-stone-500 dark:text-stone-400 leading-relaxed max-w-2xl font-light">
+                            I focus on component-based architecture, lazy loading, and efficient state management. By
+                            optimizing re-renders and following Vue's best practices (like using the Composition API), I
+                            deliver smooth and fast user experiences.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item border-b border-stone-200/60 dark:border-stone-800/60">
+                    <button
+                        class="faq-btn w-full py-7 flex justify-between items-center text-left group transition-all">
+                        <span
+                            class="text-lg md:text-xl font-medium text-stone-900 dark:text-stone-100 group-hover:text-[#D4AF37] transition-all duration-300">
+                            6. How do you handle responsive design and cross-browser compatibility?
+                        </span>
+                        <svg class="w-5 h-5 text-stone-400 group-hover:text-[#D4AF37] transform transition-transform duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 6v12M6 12h12"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-stone-500 dark:text-stone-400 leading-relaxed max-w-2xl font-light">
+                            I use a mobile-first approach and flexible layouts (Flexbox/Grid). I also conduct rigorous
+                            testing across different browsers and devices to ensure that the "Premium" feel remains
+                            consistent for every user.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-stone-950 text-white pt-20 pb-12 transition-colors duration-500">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-stone-800 pb-20 mb-12 gap-12">
+
+                <div class="w-full md:w-2/3 opacity-0 animate-fade-up">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-8 font-serif italic leading-tight">
+                        Have an idea?<br>
+                        <span class="text-[#D4AF37] font-sans not-italic tracking-tight">Let's build it together.</span>
+                    </h2>
+                    <div class="flex flex-col gap-4">
+                        <p class="text-stone-500 text-sm uppercase tracking-[0.2em]">Contact Information</p>
+                        <a href="mailto:narimanagamy54@gmail.com"
+                            class="text-xl md:text-2xl font-light hover:text-[#D4AF37] transition-all duration-300 flex items-center gap-3 group">
+                            narimanagamy54@gmail.com
+                            <svg class="w-5 h-5 group-hover:translate-x-2 transition-transform" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-6 md:text-right w-full md:w-auto opacity-0 animate-fade-up"
+                    style="animation-delay: 200ms;">
+                    <p class="text-stone-500 text-sm uppercase tracking-[0.2em]">Social Presence</p>
+                    <div class="flex md:flex-col gap-6 md:gap-4 flex-wrap">
+                        <a href="https://www.linkedin.com/in/nariman-agamy-ba2b65316"
+                            class="text-lg hover:text-[#D4AF37] font-serif italic transition-colors flex items-center md:justify-end gap-2 group">
+                            LinkedIn <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                        </a>
+                        <a href="https://github.com/narimanagamy54-hash"
+                            class="text-lg hover:text-[#D4AF37] font-serif italic transition-colors flex items-center md:justify-end gap-2 group">
+                            GitHub <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                        </a>
+                        <a href="https://mostaql.com/u/Nariman_Agami"
+                            class="text-lg hover:text-[#D4AF37] font-serif italic transition-colors flex items-center md:justify-end gap-2 group">
+                            Mostaql <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+
+                <p class="text-stone-500 text-xs tracking-tighter">
+                    © 2026 <span class="text-stone-300 font-medium">Nariman Agamy.</span> All rights reserved.
+                </p>
+
+                <div class="text-stone-500 text-xs italic font-serif">
+                    Designed with Logic & Empathy
+                </div>
+
+
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. منطق تبديل الوضع الداكن (Dark Mode)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function () {
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+
+        // 2. منطق الأكورديون (FAQs)
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answer = btn.nextElementSibling;
+                const plusIcon = btn.querySelector('svg path');
+
+                // Toggle active class
+                answer.classList.toggle('active');
+
+                // تغيير الأيقونة من + إلى -
+                if (answer.classList.contains('active')) {
+                    plusIcon.setAttribute('d', 'M6 12h12');
+                } else {
+                    plusIcon.setAttribute('d', 'M12 6v12M6 12h12');
+                }
+
+                // إغلاق الباقي
+                document.querySelectorAll('.faq-answer').forEach(other => {
+                    if (other !== answer) {
+                        other.classList.remove('active');
+                        other.previousElementSibling.querySelector('svg path').setAttribute('d', 'M12 6v12M6 12h12');
+                    }
+                });
+            });
+        });
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // تغيير الزر النشط
+                filterBtns.forEach(b => b.classList.remove('active-filter'));
+                btn.classList.add('active-filter');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'flex';
+                        // إضافة أنيميشن بسيط عند الظهور
+                        card.classList.add('animate-fade-up');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
